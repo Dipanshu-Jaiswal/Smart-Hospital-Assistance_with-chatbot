@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Hospital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Smart Hospital</h1>
+  <button class="emergency-btn" onclick="showEmergency()">Emergency</button>
+</header>
+
+<section class="hero">
+  <h2>Book Appointment Easily</h2>
+  <p>Quality healthcare with instant assistance.</p>
+</section>
+
+<section class="appointment">
+  <h3>Appointment Form</h3>
+  <input type="text" id="name" placeholder="Full Name">
+  <input type="tel" id="phone" placeholder="Phone Number">
+  
+  <select id="department">
+    <option>Select Department</option>
+    <option>Cardiology</option>
+    <option>Neurology</option>
+    <option>Orthopedics</option>
+    <option>Pediatrics</option>
+  </select>
+
+  <input type="date" id="date">
+  <button onclick="submitForm()">Submit</button>
+</section>
+
+<script src="script.js"></script>
+
+<!-- IBM Watson Chatbot -->
+<script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "259f8b20-7c28-45e4-bfd7-70127bfd75f0", // The ID of this integration.
+    region: "au-syd", // The region your integration is hosted in.
+    serviceInstanceID: "9d775fb2-a3ec-46a3-be76-eb0250c29a2e", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+
+</body>
+</html>
